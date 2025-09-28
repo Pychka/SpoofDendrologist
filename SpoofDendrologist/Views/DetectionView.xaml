@@ -16,6 +16,7 @@
         <Grid.RowDefinitions>
             <RowDefinition Height="auto"/>
             <RowDefinition Height="auto"/>
+            <RowDefinition Height="auto"/>
             <RowDefinition/>
         </Grid.RowDefinitions>
         <Button Style="{StaticResource SettingsButton}" Content="⬅" HorizontalAlignment="Left" Command="{Binding BackCommand}" Grid.Column="0"/>
@@ -57,9 +58,10 @@
                 </ItemsControl>
             </Grid>
         </Viewbox>
-        <TextBlock TextAlignment="Center" Grid.Row="2" Text="{Binding ImageDetection.Entities.Count, StringFormat={}Обнаружено объектов: {0}}"/>
+        <TextBlock TextAlignment="Center" Grid.Row="3" Text="{Binding ImageDetection.Entities.Count, StringFormat={}Обнаружено объектов: {0}}"/>
         <Button Grid.Row="1" Grid.Column="3" VerticalAlignment="Top" Content="⚙" Command="{Binding ShowSettingsCommand}"/>
-        <Border CornerRadius="5" Background="#AA000000" Grid.ColumnSpan="4" Grid.RowSpan="3" Visibility="{Binding OnWork}"/>
-        <TextBlock Text="Обработка..." Grid.ColumnSpan="4" Grid.RowSpan="3" Foreground="#CCCCCC" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="40" Visibility="{Binding OnWork}" />
+        <Button Grid.Row="2" Grid.Column="3" VerticalAlignment="Top" Content="👁‍🗨" Command="{Binding ShowFullInfoCommand}"/>
+        <Border CornerRadius="5" Background="#AA000000" Grid.ColumnSpan="4" Grid.RowSpan="4" Visibility="{Binding OnWork}"/>
+        <TextBlock Text="Обработка..." Grid.ColumnSpan="4" Grid.RowSpan="4" Foreground="#CCCCCC" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="40" Visibility="{Binding OnWork}" />
     </Grid>
 </Window>

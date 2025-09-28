@@ -10,7 +10,7 @@ internal class TreeDetector : IDisposable
     private readonly Settings settings; 
     public TreeDetector(Settings settings)
     {
-        settings = settings;
+        this.settings = settings;
         Runtime.PythonDLL = settings.PythonPath;
         PythonEngine.Initialize();
     }

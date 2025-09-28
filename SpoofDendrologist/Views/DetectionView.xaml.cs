@@ -1,6 +1,4 @@
-﻿using SpoofDendrologist.Helpers;
-using System.Windows;
-using System.Windows.Controls;
+﻿using System.Windows;
 using System.Windows.Input;
 
 namespace SpoofDendrologist.Views;
@@ -19,5 +17,5 @@ public partial class DetectionView : Window
         WindowState = WindowState.Minimized;
 
     public void Drag_MouseLeftButtonDown(object sender, MouseButtonEventArgs e) =>
-            DragMove();
+        DragMove();
 }

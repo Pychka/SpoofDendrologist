@@ -1,0 +1,9 @@
+{
+  "pythonPath": "C:\\Users\\{UserName}\\AppData\\Local\\Programs\\Python\\Python{PythonVersion}\\python{PythonVersion}.dll",
+  "savePath": "C:\\Users\\{UserName}\\Documents\\SpoofDendrologist",
+  "modulePath": "detection_and_segmentation",
+  "showBBoxes": true,
+  "showPolygones": true,
+  "bBoxVisibility": 0,
+  "polygonesVisibility": 0
+}

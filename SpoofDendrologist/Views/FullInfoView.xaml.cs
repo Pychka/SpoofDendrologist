@@ -1,16 +1,14 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using System.Windows;
-using System.Windows.Controls;
+﻿using System.Windows;
 using System.Windows.Input;
 
-namespace SpoofDendrologist.Helpers;
+namespace SpoofDendrologist.Views;
 
-internal abstract class SpecificWindow : Window
+public partial class FullInfoView : Window
 {
+    public FullInfoView()
+    {
+        InitializeComponent();
+    }
     private void Resize_Click(object sender, RoutedEventArgs e) =>
         WindowState = WindowState == WindowState.Normal ? WindowState.Maximized : WindowState.Normal;
 
@@ -18,5 +16,5 @@ internal abstract class SpecificWindow : Window
         WindowState = WindowState.Minimized;
 
     public void Drag_MouseLeftButtonDown(object sender, MouseButtonEventArgs e) =>
-            DragMove();
+        DragMove();
 }

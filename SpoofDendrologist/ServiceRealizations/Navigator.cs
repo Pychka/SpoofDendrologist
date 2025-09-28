@@ -1,11 +1,11 @@
 ﻿using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Win32;
+using SpoofDendrologist.Models;
 using SpoofDendrologist.Services;
 using SpoofDendrologist.Views;
 using SpoofDendrologist.ViewsModels;
-using System.Diagnostics;
+using System.Collections.ObjectModel;
 using System.Windows;
-using System.Windows.Controls.Primitives;
 
 namespace SpoofDendrologist.ServiceRealizations;
 
@@ -19,6 +19,12 @@ internal class Navigator(IServiceProvider serviceProvider) : INavigator
         var viewModel = CreateWindow<DetectionView, DetectionViewModel>();
         viewModel!.ImageDetection = new() { Path = imagePath };
         viewModel.DetectEntities();
+    }
+
+    public void ShowFullInfo(ObservableCollection<Entity> entities)
+    {
+        var vm = CreateSlaveWindow<FullInfoView, FullInfoViewModel>();
+        vm!.Entities = entities;
     }
 
     public void ShowSettings() =>
