@@ -8,10 +8,6 @@ internal partial class Settings : ObservableObject
 {
     public string PythonPath { get; set; } = null!;
     public string SavePath { get; set; } = null!;
-    [ObservableProperty]
-    private SolidColorBrush _boxColor = new();
-    [ObservableProperty]
-    private SolidColorBrush _polygonColor = new();
 
     private bool showBBoxes = true;
     private bool showPoligones = true;
