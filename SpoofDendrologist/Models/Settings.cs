@@ -8,13 +8,14 @@ internal partial class Settings : ObservableObject
 {
     public string PythonPath { get; set; } = null!;
     public string SavePath { get; set; } = null!;
+    public string ModulePath { get; set; } = null!;
 
     private bool showBBoxes = true;
-    private bool showPoligones = true;
+    private bool showPolygones = true;
     [ObservableProperty]
     private Visibility _bBoxVisibility = Visibility.Visible;
     [ObservableProperty]
-    private Visibility _poligonesVisibility = Visibility.Visible;
+    private Visibility _polygonesVisibility = Visibility.Visible;
     public bool ShowBBoxes
     {
         get => showBBoxes;
@@ -24,13 +25,13 @@ internal partial class Settings : ObservableObject
             BBoxVisibility = value ? Visibility.Visible : Visibility.Collapsed;
         }
     }
-    public bool ShowPoligones
+    public bool ShowPolygones
     {
-        get => showPoligones;
+        get => showPolygones;
         set
         {
-            showPoligones = value;
-            PoligonesVisibility = value ? Visibility.Visible : Visibility.Collapsed;
+            showPolygones = value;
+            PolygonesVisibility = value ? Visibility.Visible : Visibility.Collapsed;
         }
     }
 }

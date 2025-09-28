@@ -13,6 +13,6 @@
             <Button Style="{StaticResource SettingsButton}" Command="{Binding ExitCommand}" Content="✖"/>
         </StackPanel>
         <CheckBox IsChecked="{Binding Settings.ShowBBoxes}" Content="Показывать боксы сущностей"/>
-        <CheckBox IsChecked="{Binding Settings.ShowPoligones}" Content="Показывать обводку сущностей"/>
+        <CheckBox IsChecked="{Binding Settings.ShowPolygones}" Content="Показывать обводку сущностей"/>
     </StackPanel>
 </Window>

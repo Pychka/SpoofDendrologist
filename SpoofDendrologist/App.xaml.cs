@@ -5,6 +5,8 @@ using SpoofDendrologist.ServiceRealizations;
 using SpoofDendrologist.Services;
 using SpoofDendrologist.Views;
 using SpoofDendrologist.ViewsModels;
+using System;
+using System.Diagnostics;
 using System.IO;
 using System.Security.Principal;
 using System.Text.Json;
@@ -48,26 +50,65 @@ public partial class App : Application
         if (File.Exists("configuration.txt"))
         {
             var set = JsonSerializer.Deserialize<Settings>(File.ReadAllText("configuration.txt"), JsonOptions.Options);
-            if(set is not null)
+            if (!File.Exists(set?.PythonPath))
+                status = false;
+            else
             {
                 settings!.BBoxVisibility = set.BBoxVisibility;
-                settings.PoligonesVisibility = set.PoligonesVisibility;
+                settings.PolygonesVisibility = set.PolygonesVisibility;
                 settings.PythonPath = set.PythonPath;
                 settings.SavePath = set.SavePath;
+                settings.ModulePath = set.ModulePath;
                 settings.ShowBBoxes = set.ShowBBoxes;
-                settings.ShowPoligones = set.ShowPoligones;
+                settings.ShowPolygones = set.ShowPolygones;
                 status = true;
             }
         }
 
         if (!status)
         {
-            settings!.PythonPath = $"C:\\Users\\{WindowsIdentity.GetCurrent().Name.Split('\\').Last()}\\AppData\\Local\\Programs\\Python\\Python313\\python313.dll";
-            settings!.SavePath = $"C:\\Users\\{WindowsIdentity.GetCurrent().Name.Split('\\').Last()}\\Documents";
+            string? pythonDir = GetPythonDll();
+            if (string.IsNullOrEmpty(pythonDir))
+            {
+                File.WriteAllText("Log.txt", "Error: Python is not found");
+                Environment.Exit(0);
+                return;
+            }
+            string[] dlls = Directory.GetFiles(pythonDir, "*.dll");
+            settings!.PythonPath = dlls.Where(x => x.StartsWith(pythonDir+"\\python")).OrderByDescending(x => x.Length).FirstOrDefault()!;
+            if(settings.PythonPath is null)
+            {
+                File.WriteAllText("Log.txt", "Error: Python is not found");
+                Environment.Exit(0);
+                return;
+            }
             File.WriteAllText("configuration.txt", JsonSerializer.Serialize(settings, JsonOptions.Options));
         }
     }
+    private string? GetPythonDll()
+    {
+        try
+        {
+            ProcessStartInfo psi = new()
+            {
+                FileName = "python.exe",
+                Arguments = "-c \"import sys, os; print(os.path.dirname(sys.executable))\"",
+                RedirectStandardOutput = true,
+                UseShellExecute = false,
+                CreateNoWindow = true
+            };
 
+            using var process = Process.Start(psi);
+            string? output = process?.StandardOutput.ReadLine();
+            process?.WaitForExit();
+            return output?.Trim();
+        }
+        catch(Exception ex)
+        {
+            File.WriteAllText("Log.txt", $"Error: {ex}");
+            return null;
+        }
+    }
     protected override void OnExit(ExitEventArgs e)
     {
         base.OnExit(e);

@@ -7,10 +7,10 @@ namespace SpoofDendrologist.Helpers;
 internal class TreeDetector : IDisposable
 {
     dynamic? pythonModule;
-    private readonly string savePath; 
+    private readonly Settings settings; 
     public TreeDetector(Settings settings)
     {
-        savePath = settings.SavePath;
+        settings = settings;
         Runtime.PythonDLL = settings.PythonPath;
         PythonEngine.Initialize();
     }
@@ -26,13 +26,13 @@ internal class TreeDetector : IDisposable
                     string currentDirectory = Directory.GetCurrentDirectory();
                     sys.path.append(currentDirectory);
 
-                    pythonModule = Py.Import("detection_and_segmentation");
+                    pythonModule = Py.Import(settings.ModulePath);
                 }
 
                 dynamic result = pythonModule.perform_detection(
                     modelPath.ToPython(),
                     imagePath.ToPython(),
-                    savePath.ToPython()
+                    settings.SavePath.ToPython()
                 );
 
                 bool success = result[0];

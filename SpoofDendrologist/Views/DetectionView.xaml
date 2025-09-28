@@ -37,7 +37,8 @@
                                 <Grid.ToolTip>
                                     <TextBlock Text="{Binding ObjectName, StringFormat={}Название: {0}}"/>
                                 </Grid.ToolTip>
-                                <Polyline 
+                                <Polyline
+                                    Visibility="{Binding DataContext.Settings.PolygonesVisibility, RelativeSource={RelativeSource AncestorType=Window}}"
                                     Points="{Binding Points}"
                                     Fill="#559e0005"
                                     Stretch="None"/>
